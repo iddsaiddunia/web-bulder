@@ -1,0 +1,191 @@
+{
+  "webDevelopmentCurriculum": {
+    "title": "Complete Web Development Learning Path",
+    "description": "A comprehensive curriculum covering frontend, backend, and full-stack development",
+    "modules": [
+      {
+        "id": "html-basics",
+        "title": "HTML Fundamentals",
+        "description": "Learn the building blocks of web pages",
+        "lessons": [
+          "HTML Introduction and Structure",
+          "HTML Elements and Tags",
+          "HTML Attributes",
+          "HTML Headings and Paragraphs",
+          "HTML Links and Images",
+          "HTML Lists (Ordered, Unordered, Description)",
+          "HTML Tables",
+          "HTML Forms and Input Types",
+          "HTML5 Semantic Elements",
+          "HTML Accessibility Basics"
+        ],
+        "practiceProjects": [
+          "Personal Portfolio Page",
+          "Recipe Website",
+          "Contact Form"
+        ]
+      },
+      {
+        "id": "css-basics",
+        "title": "CSS Fundamentals",
+        "description": "Style and layout your web pages",
+        "lessons": [
+          "CSS Introduction and Syntax",
+          "CSS Selectors (Element, Class, ID)",
+          "CSS Colors and Backgrounds",
+          "CSS Text and Fonts",
+          "CSS Box Model",
+          "CSS Margins and Padding",
+          "CSS Borders and Outlines",
+          "CSS Display and Positioning",
+          "CSS Flexbox Layout",
+          "CSS Grid Layout",
+          "CSS Responsive Design",
+          "CSS Animations and Transitions"
+        ],
+        "practiceProjects": [
+          "Styled Portfolio",
+          "Responsive Navigation Menu",
+          "CSS Grid Gallery"
+        ]
+      },
+      {
+        "id": "javascript-basics",
+        "title": "JavaScript Fundamentals",
+        "description": "Add interactivity to your websites",
+        "lessons": [
+          "JavaScript Introduction and Syntax",
+          "Variables and Data Types",
+          "Operators and Expressions",
+          "Control Structures (if/else, loops)",
+          "Functions and Scope",
+          "Arrays and Objects",
+          "DOM Manipulation",
+          "Event Handling",
+          "Error Handling",
+          "Asynchronous JavaScript (Promises, Async/Await)",
+          "Local Storage and Session Storage",
+          "JavaScript ES6+ Features"
+        ],
+        "practiceProjects": [
+          "Interactive Calculator",
+          "To-Do List App",
+          "Weather App with API"
+        ]
+      },
+      {
+        "id": "frontend-frameworks",
+        "title": "Frontend Frameworks",
+        "description": "Modern frontend development with frameworks",
+        "lessons": [
+          "React.js Fundamentals",
+          "Components and Props",
+          "State Management",
+          "React Hooks",
+          "React Router",
+          "Vue.js Basics",
+          "Angular Fundamentals",
+          "Component Lifecycle",
+          "State Management (Redux, Vuex)",
+          "Build Tools (Webpack, Vite)"
+        ],
+        "practiceProjects": [
+          "React Blog Application",
+          "Vue.js E-commerce Site",
+          "Angular Dashboard"
+        ]
+      },
+      {
+        "id": "backend-basics",
+        "title": "Backend Development",
+        "description": "Server-side programming and databases",
+        "lessons": [
+          "Server-Side Programming Concepts",
+          "Node.js and Express.js",
+          "RESTful API Design",
+          "Database Fundamentals (SQL vs NoSQL)",
+          "MySQL/PostgreSQL Basics",
+          "MongoDB Basics",
+          "Authentication and Authorization",
+          "File Upload and Processing",
+          "Error Handling and Logging",
+          "API Testing",
+          "Deployment Basics"
+        ],
+        "practiceProjects": [
+          "REST API for Blog",
+          "User Authentication System",
+          "File Upload Service"
+        ]
+      },
+      {
+        "id": "full-stack",
+        "title": "Full-Stack Development",
+        "description": "Connecting frontend and backend",
+        "lessons": [
+          "Full-Stack Architecture",
+          "Frontend-Backend Communication",
+          "State Management in Full-Stack Apps",
+          "Real-time Applications (WebSockets)",
+          "Progressive Web Apps (PWA)",
+          "Performance Optimization",
+          "Security Best Practices",
+          "Testing (Unit, Integration, E2E)",
+          "CI/CD Pipelines",
+          "Cloud Deployment (AWS, Heroku, Netlify)"
+        ],
+        "practiceProjects": [
+          "Full-Stack Social Media App",
+          "E-commerce Platform",
+          "Real-time Chat Application"
+        ]
+      },
+      {
+        "id": "advanced-topics",
+        "title": "Advanced Web Development",
+        "description": "Professional development practices",
+        "lessons": [
+          "Web Performance Optimization",
+          "SEO Best Practices",
+          "Web Accessibility (WCAG)",
+          "Cross-Browser Compatibility",
+          "Mobile-First Development",
+          "GraphQL",
+          "Microservices Architecture",
+          "Docker and Containerization",
+          "Web Security (OWASP Top 10)",
+          "Code Quality and Best Practices"
+        ],
+        "practiceProjects": [
+          "Optimized Portfolio Site",
+          "Accessible Web Application",
+          "Microservices API"
+        ]
+      }
+    ],
+    "skillAssessments": [
+      {
+        "module": "html-basics",
+        "type": "quiz",
+        "questions": 20
+      },
+      {
+        "module": "css-basics",
+        "type": "practical",
+        "task": "Create responsive layout"
+      },
+      {
+        "module": "javascript-basics",
+        "type": "coding",
+        "task": "Build interactive component"
+      }
+    ],
+    "certificationPath": [
+      "HTML/CSS Fundamentals Certificate",
+      "JavaScript Developer Certificate",
+      "Frontend Developer Certificate",
+      "Backend Developer Certificate",
+      "Full-Stack Developer Certificate"
+    ]
+  }
+}
