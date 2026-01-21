@@ -376,30 +376,6 @@ export default function Canvas({ elements, selectedElement, onSelectElement, onD
         )}
         
         {/* Interactive Elements */}
-        {element.type === 'button' && (
-          <button 
-            style={{ 
-              backgroundColor: element.bgColor, 
-              color: element.textColor, 
-              fontSize: `${element.fontSize}px`,
-              padding: '12px 24px',
-              border: 'none',
-              borderRadius: '8px',
-              cursor: 'pointer',
-              fontWeight: 'bold',
-              margin: '10px 0'
-            }}
-            onClick={(e) => {
-              e.stopPropagation()
-              if (element.action === 'alert') {
-                alert('Button clicked! Great job! 🎉')
-              }
-            }}
-          >
-            {element.text}
-          </button>
-        )}
-
         {element.type === 'counter' && (
           <div style={{ padding: '20px', border: '1px solid #ddd', borderRadius: '8px', textAlign: 'center', margin: '10px 0' }}>
             <h3 style={{ color: element.color, margin: '0 0 15px 0' }}>Count: {counters[element.id] || element.initialValue}</h3>

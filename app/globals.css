@@ -8,11 +8,10 @@ body {
   font-family: 'Comic Sans MS', 'Arial', sans-serif;
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   min-height: 100vh;
-  overflow: hidden;
 }
 
 .container {
-  height: 100vh;
+  min-height: 100vh;
   display: flex;
   flex-direction: column;
   padding: 10px;
@@ -51,34 +50,70 @@ body {
 }
 
 .lesson-banner {
-  background: #e3f2fd;
-  padding: 15px;
-  border-radius: 8px;
+  background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+  padding: 15px 20px;
+  border-radius: 10px;
   margin-bottom: 10px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-left: 4px solid #2196f3;
+  border-left: 5px solid #2196f3;
+  box-shadow: 0 2px 8px rgba(33, 150, 243, 0.2);
 }
 
-.lesson-banner h3 {
+.lesson-info h3 {
+  margin: 0 0 5px 0;
+  color: #1565c0;
+  font-size: 1.1em;
+}
+
+.lesson-info p {
   margin: 0;
-  color: #1976d2;
+  color: #424242;
+  font-size: 0.9em;
 }
 
-.lesson-banner p {
-  margin: 5px 0 0 0;
-  color: #666;
+.lesson-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
 }
 
-.lesson-banner button {
+.back-to-learn {
+  background: #2196f3;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 0.9em;
+  transition: all 0.2s;
+}
+
+.back-to-learn:hover {
+  background: #1976d2;
+  transform: translateY(-1px);
+}
+
+.close-lesson {
   background: #f44336;
   color: white;
   border: none;
   border-radius: 50%;
-  width: 30px;
-  height: 30px;
+  width: 32px;
+  height: 32px;
   cursor: pointer;
+  font-size: 1.1em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.close-lesson:hover {
+  background: #d32f2f;
+  transform: rotate(90deg);
 }
 
 .header h1 {
@@ -92,7 +127,7 @@ body {
   grid-template-columns: 200px 1fr 400px;
   gap: 10px;
   flex: 1;
-  overflow: hidden;
+  min-height: 0;
 }
 
 .sidebar {

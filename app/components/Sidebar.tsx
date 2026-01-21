@@ -13,18 +13,18 @@ export default function Sidebar({ onAddElement, onClear, onSave }: SidebarProps)
     html: {
       title: '🏗️ HTML Elements',
       elements: [
-        { type: 'div', icon: '📦', name: 'Div Container', props: { className: 'container', children: [] } },
-        { type: 'heading', icon: '📝', name: 'Heading', props: { text: 'My Heading', tag: 'h1' } },
-        { type: 'paragraph', icon: '📄', name: 'Paragraph', props: { text: 'This is my paragraph text!' } },
-        { type: 'link', icon: '🔗', name: 'Link', props: { text: 'Click Here', url: '#' } },
-        { type: 'image', icon: '🖼️', name: 'Image', props: { url: 'https://via.placeholder.com/300x200', alt: 'Sample Image' } },
-        { type: 'button', icon: '🔘', name: 'Button', props: { text: 'Click Me!' } },
-        { type: 'input', icon: '⌨️', name: 'Input', props: { type: 'text', placeholder: 'Enter text...' } },
-        { type: 'textarea', icon: '📝', name: 'Textarea', props: { placeholder: 'Enter message...' } },
-        { type: 'select', icon: '📋', name: 'Select', props: { options: ['Option 1', 'Option 2', 'Option 3'] } },
-        { type: 'list', icon: '📋', name: 'List', props: { items: ['Item 1', 'Item 2', 'Item 3'], type: 'ul' } },
-        { type: 'table', icon: '📊', name: 'Table', props: { headers: ['Name', 'Age'], rows: [['John', '25'], ['Jane', '30']] } },
-        { type: 'form', icon: '📝', name: 'Form', props: { method: 'POST', action: '/submit' } }
+        { type: 'div', icon: '📦', name: 'Div Container', props: { className: 'container', children: [], styles: {} } },
+        { type: 'heading', icon: '📝', name: 'Heading', props: { text: 'My Heading', tag: 'h1', styles: {} } },
+        { type: 'paragraph', icon: '📄', name: 'Paragraph', props: { text: 'This is my paragraph text!', styles: {} } },
+        { type: 'link', icon: '🔗', name: 'Link', props: { text: 'Click Here', url: '#', styles: {} } },
+        { type: 'image', icon: '🖼️', name: 'Image', props: { url: 'https://via.placeholder.com/300x200', alt: 'Sample Image', styles: {} } },
+        { type: 'button', icon: '🔘', name: 'Button', props: { text: 'Click Me!', styles: {} } },
+        { type: 'input', icon: '⌨️', name: 'Input', props: { type: 'text', placeholder: 'Enter text...', styles: {} } },
+        { type: 'textarea', icon: '📝', name: 'Textarea', props: { placeholder: 'Enter message...', styles: {} } },
+        { type: 'select', icon: '📋', name: 'Select', props: { options: ['Option 1', 'Option 2', 'Option 3'], styles: {} } },
+        { type: 'list', icon: '📋', name: 'List', props: { items: ['Item 1', 'Item 2', 'Item 3'], type: 'ul', styles: {} } },
+        { type: 'table', icon: '📊', name: 'Table', props: { headers: ['Name', 'Age'], rows: [['John', '25'], ['Jane', '30']], styles: {} } },
+        { type: 'form', icon: '📝', name: 'Form', props: { method: 'POST', action: '/submit', styles: {} } }
       ]
     },
     css: {

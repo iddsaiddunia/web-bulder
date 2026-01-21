@@ -116,26 +116,12 @@ export default function Home() {
   }
 
   const startPractice = (lesson: any) => {
+    setElements([])
+    setElementCounter(0)
+    setSelectedElement({ id: 'root', type: 'root', styles: { minHeight: '400px', padding: '20px', backgroundColor: '#ffffff' } })
+    setRootStyles({ minHeight: '400px', padding: '20px', backgroundColor: '#ffffff' })
     setCurrentLesson(lesson)
     setMode('builder')
-    
-    if (lesson.elements) {
-      lesson.elements.forEach((elementType: string, index: number) => {
-        setTimeout(() => {
-          const elementDefaults: Record<string, any> = {
-            heading: { text: 'Practice Heading', styles: {} },
-            paragraph: { text: 'Practice paragraph text...', styles: {} },
-            button: { text: 'Practice Button', styles: {} },
-            image: { url: 'https://via.placeholder.com/400x200/667eea/ffffff?text=Practice+Image', alt: 'Practice Image', styles: {} },
-            div: { className: 'container', children: [], styles: {} }
-          }
-          
-          if (elementDefaults[elementType]) {
-            addElement(elementType, elementDefaults[elementType])
-          }
-        }, index * 500)
-      })
-    }
   }
 
   const generateHTML = () => {
@@ -179,17 +165,12 @@ export default function Home() {
       {mode === 'learn' ? (
         <CurriculumViewer onStartPractice={startPractice} />
       ) : (
-        <div className="main-layout">
+        <>
           {currentLesson && (
             <div className="lesson-banner">
               <div className="lesson-info">
                 <h3>📖 {currentLesson.title}</h3>
                 <p>{currentLesson.task}</p>
-                {currentLesson.elements && (
-                  <div className="suggested-elements">
-                    <small>Suggested elements: {currentLesson.elements.join(', ')}</small>
-                  </div>
-                )}
               </div>
               <div className="lesson-actions">
                 <button 
@@ -199,7 +180,7 @@ export default function Home() {
                     setMode('learn')
                   }}
                 >
-                  📚 Back to Lessons
+                  📚 Back
                 </button>
                 <button 
                   className="close-lesson"
@@ -211,31 +192,33 @@ export default function Home() {
             </div>
           )}
           
-          <Sidebar 
-            onAddElement={addElement}
-            onClear={clearCanvas}
-            onSave={saveWebsite}
-          />
-          
-          <Canvas 
-            elements={elements}
-            selectedElement={selectedElement}
-            onSelectElement={setSelectedElement}
-            onDeleteElement={deleteElement}
-            onAddElementToContainer={addElementToContainer}
-            rootStyles={rootStyles}
-            addElement={addElement}
-          />
-          
-          <div className="right-panel">
-            <PropertiesPanel 
-              selectedElement={selectedElement}
-              onUpdateProperty={updateElement}
+          <div className="main-layout">
+            <Sidebar 
+              onAddElement={addElement}
+              onClear={clearCanvas}
+              onSave={saveWebsite}
             />
             
-            <CodePanel elements={elements} />
+            <Canvas 
+              elements={elements}
+              selectedElement={selectedElement}
+              onSelectElement={setSelectedElement}
+              onDeleteElement={deleteElement}
+              onAddElementToContainer={addElementToContainer}
+              rootStyles={rootStyles}
+              addElement={addElement}
+            />
+            
+            <div className="right-panel">
+              <PropertiesPanel 
+                selectedElement={selectedElement}
+                onUpdateProperty={updateElement}
+              />
+              
+              <CodePanel elements={elements} rootStyles={rootStyles} selectedElement={selectedElement} />
+            </div>
           </div>
-        </div>
+        </>
       )}
     </div>
   )

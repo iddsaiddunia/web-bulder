@@ -1,28 +1,52 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect, useRef } from 'react'
 
 interface CodePanelProps {
   elements: any[]
+  rootStyles: any
+  selectedElement: any
 }
 
-export default function CodePanel({ elements }: CodePanelProps) {
+export default function CodePanel({ elements, rootStyles, selectedElement }: CodePanelProps) {
   const [activeTab, setActiveTab] = useState('html')
+  const [highlightedLines, setHighlightedLines] = useState<Set<number>>(new Set())
+  const prevCodeRef = useRef('')
+
+  useEffect(() => {
+    const currentCode = activeTab === 'html' ? generateHTML() : activeTab === 'css' ? generateCSS() : generateJS()
+    if (prevCodeRef.current && prevCodeRef.current !== currentCode) {
+      // Highlight changed lines
+      const prevLines = prevCodeRef.current.split('\n')
+      const currentLines = currentCode.split('\n')
+      const changed = new Set<number>()
+      
+      currentLines.forEach((line, index) => {
+        if (prevLines[index] !== line) {
+          changed.add(index)
+        }
+      })
+      
+      setHighlightedLines(changed)
+      setTimeout(() => setHighlightedLines(new Set()), 2000)
+    }
+    prevCodeRef.current = currentCode
+  }, [elements, rootStyles, selectedElement, activeTab])
 
   const generateHTML = () => {
-    let html = '<!DOCTYPE html>\n<html>\n<head>\n  <link rel="stylesheet" href="style.css">\n</head>\n<body>\n\n'
+    let html = '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="UTF-8">\n  <link rel="stylesheet" href="style.css">\n</head>\n<body>\n\n'
     
     elements.forEach(el => {
-      if (el.type === 'heading') {
-        html += `  <h2 id="element-${el.id}">${el.text}</h2>\n`
-      } else if (el.type === 'paragraph') {
-        html += `  <p id="element-${el.id}">${el.text}</p>\n`
-      } else if (el.type === 'button') {
-        html += `  <button id="element-${el.id}" onclick="handleClick()">${el.text}</button>\n`
-      } else if (el.type === 'image') {
-        html += `  <img id="element-${el.id}" src="${el.url}">\n`
-      } else if (el.type === 'colorbox') {
-        html += `  <div id="element-${el.id}" class="colorbox"></div>\n`
+      if (el.type === 'div') {
+        html += `  <div id="element-${el.id}" class="container">\n`
+        if (el.children?.length > 0) {
+          el.children.forEach((child: any) => {
+            html += `    ${generateElementHTML(child)}\n`
+          })
+        }
+        html += `  </div>\n`
+      } else {
+        html += `  ${generateElementHTML(el)}\n`
       }
     })
     
@@ -30,20 +54,52 @@ export default function CodePanel({ elements }: CodePanelProps) {
     return html
   }
 
+  const generateElementHTML = (el: any) => {
+    if (el.type === 'heading') {
+      return `<${el.tag || 'h2'} id="element-${el.id}">${el.text}</${el.tag || 'h2'}>`
+    } else if (el.type === 'paragraph') {
+      return `<p id="element-${el.id}">${el.text}</p>`
+    } else if (el.type === 'button') {
+      return `<button id="element-${el.id}">${el.text}</button>`
+    } else if (el.type === 'image') {
+      return `<img id="element-${el.id}" src="${el.url}" alt="${el.alt || 'Image'}">`
+    } else if (el.type === 'link') {
+      return `<a id="element-${el.id}" href="${el.url}">${el.text}</a>`
+    }
+    return ''
+  }
+
   const generateCSS = () => {
-    let css = '/* Your Website Styles */\n\nbody {\n  font-family: Arial, sans-serif;\n  padding: 20px;\n}\n\n'
+    let css = '/* Root Container Styles */\nbody {\n  font-family: Arial, sans-serif;\n'
+    
+    Object.entries(rootStyles).forEach(([key, value]) => {
+      const cssKey = key.replace(/([A-Z])/g, '-$1').toLowerCase()
+      css += `  ${cssKey}: ${value};\n`
+    })
+    
+    css += '}\n\n'
     
     elements.forEach(el => {
-      if (el.type === 'heading') {
-        css += `#element-${el.id} {\n  color: ${el.color};\n  font-size: ${el.fontSize}px;\n}\n\n`
-      } else if (el.type === 'paragraph') {
-        css += `#element-${el.id} {\n  color: ${el.color};\n  font-size: ${el.fontSize}px;\n}\n\n`
-      } else if (el.type === 'button') {
-        css += `#element-${el.id} {\n  background-color: ${el.bgColor};\n  color: ${el.textColor};\n  font-size: ${el.fontSize}px;\n  padding: 12px 24px;\n  border: none;\n  border-radius: 8px;\n  cursor: pointer;\n}\n\n`
-      } else if (el.type === 'image') {
-        css += `#element-${el.id} {\n  width: ${el.width}%;\n  border-radius: 8px;\n}\n\n`
-      } else if (el.type === 'colorbox') {
-        css += `#element-${el.id} {\n  background-color: ${el.bgColor};\n  height: ${el.height}px;\n  border-radius: 8px;\n}\n\n`
+      if (el.styles && Object.keys(el.styles).length > 0) {
+        css += `#element-${el.id} {\n`
+        Object.entries(el.styles).forEach(([key, value]) => {
+          const cssKey = key.replace(/([A-Z])/g, '-$1').toLowerCase()
+          css += `  ${cssKey}: ${value};\n`
+        })
+        css += '}\n\n'
+      }
+      
+      if (el.children?.length > 0) {
+        el.children.forEach((child: any, idx: number) => {
+          if (child.styles && Object.keys(child.styles).length > 0) {
+            css += `#element-${el.id} > *:nth-child(${idx + 1}) {\n`
+            Object.entries(child.styles).forEach(([key, value]) => {
+              const cssKey = key.replace(/([A-Z])/g, '-$1').toLowerCase()
+              css += `  ${cssKey}: ${value};\n`
+            })
+            css += '}\n\n'
+          }
+        })
       }
     })
     
@@ -85,15 +141,56 @@ function handleClick() {
       </div>
       <div className="code-content">
         <pre className={`code-display ${activeTab === 'html' ? 'active' : ''}`}>
-          {generateHTML()}
+          {generateHTML().split('\n').map((line, index) => (
+            <div 
+              key={index} 
+              className={`code-line ${highlightedLines.has(index) ? 'highlight' : ''}`}
+            >
+              {line}
+            </div>
+          ))}
         </pre>
         <pre className={`code-display ${activeTab === 'css' ? 'active' : ''}`}>
-          {generateCSS()}
+          {generateCSS().split('\n').map((line, index) => (
+            <div 
+              key={index} 
+              className={`code-line ${highlightedLines.has(index) ? 'highlight' : ''}`}
+            >
+              {line}
+            </div>
+          ))}
         </pre>
         <pre className={`code-display ${activeTab === 'js' ? 'active' : ''}`}>
-          {generateJS()}
+          {generateJS().split('\n').map((line, index) => (
+            <div 
+              key={index} 
+              className={`code-line ${highlightedLines.has(index) ? 'highlight' : ''}`}
+            >
+              {line}
+            </div>
+          ))}
         </pre>
       </div>
+
+      <style jsx>{`
+        .code-line {
+          transition: background-color 0.3s ease;
+        }
+
+        .code-line.highlight {
+          background-color: rgba(255, 235, 59, 0.3);
+          animation: highlightFade 2s ease-out;
+        }
+
+        @keyframes highlightFade {
+          0% {
+            background-color: rgba(255, 235, 59, 0.6);
+          }
+          100% {
+            background-color: transparent;
+          }
+        }
+      `}</style>
     </div>
   )
 }
