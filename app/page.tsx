@@ -14,6 +14,8 @@ export default function Home() {
   const [elementCounter, setElementCounter] = useState(0)
   const [currentLesson, setCurrentLesson] = useState<any>(null)
   const [rootStyles, setRootStyles] = useState({ minHeight: '400px', padding: '20px', backgroundColor: '#ffffff' })
+  const [focusedCSSProperty, setFocusedCSSProperty] = useState<string | null>(null)
+  const [cssPlaygroundActive, setCssPlaygroundActive] = useState(false)
 
   const addElement = (type: string, properties: any) => {
     const newElement = {
@@ -116,12 +118,36 @@ export default function Home() {
   }
 
   const startPractice = (lesson: any) => {
+    setCssPlaygroundActive(false)
     setElements([])
     setElementCounter(0)
     setSelectedElement({ id: 'root', type: 'root', styles: { minHeight: '400px', padding: '20px', backgroundColor: '#ffffff' } })
     setRootStyles({ minHeight: '400px', padding: '20px', backgroundColor: '#ffffff' })
     setCurrentLesson(lesson)
     setMode('builder')
+  }
+
+  const loadCSSPlayground = () => {
+    setCssPlaygroundActive(true)
+    setElements([
+      { id: 1, type: 'heading', text: 'CSS Playground', tag: 'h1', styles: { color: '#667eea', textAlign: 'center', fontSize: '36px', marginBottom: '20px' } },
+      { id: 2, type: 'paragraph', text: 'Click any element below to select it, then use CSS properties from the sidebar to style it!', styles: { textAlign: 'center', color: '#666', marginBottom: '30px' } },
+      { id: 3, type: 'div', className: 'card-container', children: [
+        { id: 'c1', type: 'heading', text: 'Card Title', tag: 'h3', styles: { color: '#333', marginBottom: '10px' } },
+        { id: 'c2', type: 'paragraph', text: 'This is a card with some content. Try changing its background, padding, or border!', styles: { color: '#666', lineHeight: '1.6' } },
+        { id: 'c3', type: 'button', text: 'Card Button', styles: { backgroundColor: '#667eea', color: 'white', padding: '10px 20px', border: 'none', borderRadius: '6px' } }
+      ], styles: { backgroundColor: '#f8f9fa', padding: '20px', borderRadius: '12px', marginBottom: '20px', border: '2px solid #e9ecef' } },
+      { id: 4, type: 'div', className: 'flex-container', children: [
+        { id: 'f1', type: 'div', className: 'box', children: [{ id: 'fb1', type: 'paragraph', text: 'Box 1', styles: { margin: '0', fontWeight: 'bold' } }], styles: { backgroundColor: '#ff6b6b', padding: '20px', borderRadius: '8px', color: 'white', textAlign: 'center' } },
+        { id: 'f2', type: 'div', className: 'box', children: [{ id: 'fb2', type: 'paragraph', text: 'Box 2', styles: { margin: '0', fontWeight: 'bold' } }], styles: { backgroundColor: '#51cf66', padding: '20px', borderRadius: '8px', color: 'white', textAlign: 'center' } },
+        { id: 'f3', type: 'div', className: 'box', children: [{ id: 'fb3', type: 'paragraph', text: 'Box 3', styles: { margin: '0', fontWeight: 'bold' } }], styles: { backgroundColor: '#ffd43b', padding: '20px', borderRadius: '8px', color: 'white', textAlign: 'center' } }
+      ], styles: { display: 'flex', gap: '15px', marginBottom: '20px', justifyContent: 'space-between' } },
+      { id: 5, type: 'button', text: 'Primary Button', styles: { backgroundColor: '#667eea', color: 'white', padding: '12px 30px', border: 'none', borderRadius: '8px', fontSize: '16px', fontWeight: 'bold', marginRight: '10px' } },
+      { id: 6, type: 'button', text: 'Secondary Button', styles: { backgroundColor: 'transparent', color: '#667eea', padding: '12px 30px', border: '2px solid #667eea', borderRadius: '8px', fontSize: '16px', fontWeight: 'bold' } },
+      { id: 7, type: 'image', url: 'https://via.placeholder.com/600x300/667eea/ffffff?text=Practice+Image', alt: 'Practice Image', styles: { width: '100%', borderRadius: '12px', marginTop: '20px' } }
+    ])
+    setElementCounter(7)
+    setSelectedElement({ id: 'root', type: 'root', styles: rootStyles })
   }
 
   const generateHTML = () => {
@@ -197,6 +223,15 @@ export default function Home() {
               onAddElement={addElement}
               onClear={clearCanvas}
               onSave={saveWebsite}
+              onSelectCSSProperty={(property, defaultValue) => {
+                if (!cssPlaygroundActive) {
+                  loadCSSPlayground()
+                }
+                setFocusedCSSProperty(property)
+                if (!selectedElement) {
+                  setSelectedElement({ id: 'root', type: 'root', styles: rootStyles })
+                }
+              }}
             />
             
             <Canvas 
@@ -213,6 +248,8 @@ export default function Home() {
               <PropertiesPanel 
                 selectedElement={selectedElement}
                 onUpdateProperty={updateElement}
+                focusedProperty={focusedCSSProperty}
+                onPropertyFocusChange={setFocusedCSSProperty}
               />
               
               <CodePanel elements={elements} rootStyles={rootStyles} selectedElement={selectedElement} />

@@ -1,9 +1,11 @@
 interface PropertiesPanelProps {
   selectedElement: any
   onUpdateProperty: (id: number | string, property: string, value: any, childIndex?: number, childProperty?: string, childValue?: any) => void
+  focusedProperty?: string | null
+  onPropertyFocusChange?: (property: string | null) => void
 }
 
-export default function PropertiesPanel({ selectedElement, onUpdateProperty }: PropertiesPanelProps) {
+export default function PropertiesPanel({ selectedElement, onUpdateProperty, focusedProperty, onPropertyFocusChange }: PropertiesPanelProps) {
   if (!selectedElement) {
     return (
       <div className="properties-panel">
@@ -609,7 +611,7 @@ export default function PropertiesPanel({ selectedElement, onUpdateProperty }: P
           <h4>CSS Styles</h4>
           
           {/* Background Color - Available for all elements */}
-          <div className="property-group">
+          <div className={`property-group ${focusedProperty === 'backgroundColor' ? 'focused' : ''}`}>
             <label className="property-label">Background Color</label>
             <div className="color-input-wrapper">
               <input 
@@ -627,7 +629,7 @@ export default function PropertiesPanel({ selectedElement, onUpdateProperty }: P
 
           {/* Text Color - Only for text elements */}
           {hasTextContent && (
-            <div className="property-group">
+            <div className={`property-group ${focusedProperty === 'color' ? 'focused' : ''}`}>
               <label className="property-label">Text Color</label>
               <div className="color-input-wrapper">
                 <input 
@@ -646,7 +648,7 @@ export default function PropertiesPanel({ selectedElement, onUpdateProperty }: P
 
           {/* Font Size - Only for text elements */}
           {hasTextContent && (
-            <div className="property-group">
+            <div className={`property-group ${focusedProperty === 'fontSize' ? 'focused' : ''}`}>
               <label className="property-label">Font Size</label>
               <div className="input-with-unit">
                 <input 
@@ -678,7 +680,7 @@ export default function PropertiesPanel({ selectedElement, onUpdateProperty }: P
           )}
 
           {/* Padding */}
-          <div className="property-group">
+          <div className={`property-group ${focusedProperty === 'padding' ? 'focused' : ''}`}>
             <label className="property-label">Padding</label>
             <div className="input-with-unit">
               <input 
@@ -709,7 +711,7 @@ export default function PropertiesPanel({ selectedElement, onUpdateProperty }: P
           </div>
 
           {/* Margin */}
-          <div className="property-group">
+          <div className={`property-group ${focusedProperty === 'margin' ? 'focused' : ''}`}>
             <label className="property-label">Margin</label>
             <div className="input-with-unit">
               <input 
@@ -740,7 +742,7 @@ export default function PropertiesPanel({ selectedElement, onUpdateProperty }: P
           </div>
 
           {/* Width */}
-          <div className="property-group">
+          <div className={`property-group ${focusedProperty === 'width' ? 'focused' : ''}`}>
             <label className="property-label">Width</label>
             <div className="input-with-unit">
               <input 
@@ -773,7 +775,7 @@ export default function PropertiesPanel({ selectedElement, onUpdateProperty }: P
           </div>
 
           {/* Height */}
-          <div className="property-group">
+          <div className={`property-group ${focusedProperty === 'height' ? 'focused' : ''}`}>
             <label className="property-label">Height</label>
             <div className="input-with-unit">
               <input 
@@ -807,7 +809,7 @@ export default function PropertiesPanel({ selectedElement, onUpdateProperty }: P
           {/* Layout Properties - Only for containers */}
           {isContainer && (
             <>
-              <div className="property-group">
+              <div className={`property-group ${focusedProperty === 'display' ? 'focused' : ''}`}>
                 <label className="property-label">Display</label>
                 <select 
                   className="property-input"
@@ -1012,6 +1014,21 @@ export default function PropertiesPanel({ selectedElement, onUpdateProperty }: P
           padding: 8px;
           margin: -8px;
           transition: all 0.2s ease;
+        }
+
+        .property-group.focused {
+          background: linear-gradient(135deg, #fff3cd 0%, #fff9e6 100%);
+          border-radius: 8px;
+          padding: 12px;
+          margin: -12px 0;
+          border: 2px solid #ffc107;
+          box-shadow: 0 4px 12px rgba(255, 193, 7, 0.3);
+          animation: pulse 2s ease-in-out;
+        }
+
+        @keyframes pulse {
+          0%, 100% { transform: scale(1); }
+          50% { transform: scale(1.02); }
         }
 
         .property-input:focus {

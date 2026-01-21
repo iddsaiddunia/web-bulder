@@ -4,9 +4,10 @@ interface SidebarProps {
   onAddElement: (type: string, properties: any) => void
   onClear: () => void
   onSave: () => void
+  onSelectCSSProperty?: (property: string, defaultValue: string) => void
 }
 
-export default function Sidebar({ onAddElement, onClear, onSave }: SidebarProps) {
+export default function Sidebar({ onAddElement, onClear, onSave, onSelectCSSProperty }: SidebarProps) {
   const [activeCategory, setActiveCategory] = useState('html');
 
   const elementCategories = {
@@ -30,18 +31,18 @@ export default function Sidebar({ onAddElement, onClear, onSave }: SidebarProps)
     css: {
       title: '🎨 CSS Properties',
       elements: [
-        { type: 'style-background', icon: '🎨', name: 'Background', props: { property: 'background', value: '#f0f0f0' } },
-        { type: 'style-color', icon: '🌈', name: 'Text Color', props: { property: 'color', value: '#333333' } },
-        { type: 'style-font', icon: '🔤', name: 'Font Size', props: { property: 'fontSize', value: '16px' } },
-        { type: 'style-padding', icon: '📏', name: 'Padding', props: { property: 'padding', value: '20px' } },
-        { type: 'style-margin', icon: '📐', name: 'Margin', props: { property: 'margin', value: '10px' } },
-        { type: 'style-border', icon: '🔲', name: 'Border', props: { property: 'border', value: '1px solid #ccc' } },
-        { type: 'style-width', icon: '↔️', name: 'Width', props: { property: 'width', value: '100%' } },
-        { type: 'style-height', icon: '↕️', name: 'Height', props: { property: 'height', value: '200px' } },
-        { type: 'style-display', icon: '📱', name: 'Display', props: { property: 'display', value: 'flex' } },
-        { type: 'style-position', icon: '📍', name: 'Position', props: { property: 'position', value: 'relative' } },
-        { type: 'style-flexbox', icon: '📐', name: 'Flexbox', props: { property: 'flexDirection', value: 'row' } },
-        { type: 'style-grid', icon: '⚏', name: 'Grid', props: { property: 'display', value: 'grid' } }
+        { type: 'css-prop', icon: '🎨', name: 'Background Color', props: { cssProperty: 'backgroundColor', defaultValue: '#ffffff' } },
+        { type: 'css-prop', icon: '🌈', name: 'Text Color', props: { cssProperty: 'color', defaultValue: '#000000' } },
+        { type: 'css-prop', icon: '🔤', name: 'Font Size', props: { cssProperty: 'fontSize', defaultValue: '16px' } },
+        { type: 'css-prop', icon: '📏', name: 'Padding', props: { cssProperty: 'padding', defaultValue: '10px' } },
+        { type: 'css-prop', icon: '📐', name: 'Margin', props: { cssProperty: 'margin', defaultValue: '10px' } },
+        { type: 'css-prop', icon: '↔️', name: 'Width', props: { cssProperty: 'width', defaultValue: '100px' } },
+        { type: 'css-prop', icon: '↕️', name: 'Height', props: { cssProperty: 'height', defaultValue: '100px' } },
+        { type: 'css-prop', icon: '🔲', name: 'Border', props: { cssProperty: 'border', defaultValue: '1px solid #000' } },
+        { type: 'css-prop', icon: '⭕', name: 'Border Radius', props: { cssProperty: 'borderRadius', defaultValue: '8px' } },
+        { type: 'css-prop', icon: '📱', name: 'Display', props: { cssProperty: 'display', defaultValue: 'block' } },
+        { type: 'css-prop', icon: '📍', name: 'Position', props: { cssProperty: 'position', defaultValue: 'relative' } },
+        { type: 'css-prop', icon: '🔠', name: 'Font Weight', props: { cssProperty: 'fontWeight', defaultValue: 'normal' } }
       ]
     },
     javascript: {
@@ -92,14 +93,22 @@ export default function Sidebar({ onAddElement, onClear, onSave }: SidebarProps)
           <button 
             key={index}
             className="component-btn" 
-            draggable
+            draggable={element.type !== 'css-prop'}
             onDragStart={(e) => {
-              e.dataTransfer.setData('application/json', JSON.stringify({
-                type: element.type,
-                ...element.props
-              }))
+              if (element.type !== 'css-prop') {
+                e.dataTransfer.setData('application/json', JSON.stringify({
+                  type: element.type,
+                  ...element.props
+                }))
+              }
             }}
-            onClick={() => onAddElement(element.type, element.props)}
+            onClick={() => {
+              if (element.type === 'css-prop' && onSelectCSSProperty) {
+                onSelectCSSProperty(element.props.cssProperty, element.props.defaultValue)
+              } else {
+                onAddElement(element.type, element.props)
+              }
+            }}
             title={`Add ${element.name}`}
           >
             <span className="btn-icon">{element.icon}</span>
