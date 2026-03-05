@@ -24,8 +24,8 @@ export default function Sidebar({ onAddElement, onClear, onSave, onSelectCSSProp
         { type: 'textarea', icon: '📝', name: 'Textarea', props: { placeholder: 'Enter message...', styles: {} } },
         { type: 'select', icon: '📋', name: 'Select', props: { options: ['Option 1', 'Option 2', 'Option 3'], styles: {} } },
         { type: 'list', icon: '📋', name: 'List', props: { items: ['Item 1', 'Item 2', 'Item 3'], type: 'ul', styles: {} } },
-        { type: 'table', icon: '📊', name: 'Table', props: { headers: ['Name', 'Age'], rows: [['John', '25'], ['Jane', '30']], styles: {} } },
-        { type: 'form', icon: '📝', name: 'Form', props: { method: 'POST', action: '/submit', styles: {} } }
+        { type: 'table', icon: '📊', name: 'Table', props: { headers: ['Name', 'Age', 'City'], rows: [['Alice', '25', 'Dar es Salaam'], ['Bob', '30', 'Arusha']], styles: {} } },
+        { type: 'form', icon: '📝', name: 'Form', props: { fields: [{ label: 'Name', type: 'text', placeholder: 'Enter name...' }, { label: 'Email', type: 'email', placeholder: 'Enter email...' }], styles: {} } }
       ]
     },
     css: {
@@ -104,7 +104,8 @@ export default function Sidebar({ onAddElement, onClear, onSave, onSelectCSSProp
             }}
             onClick={() => {
               if (element.type === 'css-prop' && onSelectCSSProperty) {
-                onSelectCSSProperty(element.props.cssProperty, element.props.defaultValue)
+                const p = element.props as any
+                onSelectCSSProperty(p.cssProperty, p.defaultValue)
               } else {
                 onAddElement(element.type, element.props)
               }

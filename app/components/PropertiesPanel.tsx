@@ -11,7 +11,7 @@ export default function PropertiesPanel({ selectedElement, onUpdateProperty, foc
       <div className="properties-panel">
         <div className="section-header">⚙️ Properties</div>
         <div className="properties-content">
-          <p className="no-selection">Click an element to edit its properties</p>
+          <p className="no-selection">👆 Click any element on the canvas to edit it</p>
         </div>
       </div>
     )
@@ -67,22 +67,90 @@ export default function PropertiesPanel({ selectedElement, onUpdateProperty, foc
         {selectedElement.type === 'div' && (
           <>
             <div className="property-group">
-              <label className="property-label">Class Name</label>
-              <input 
-                type="text" 
-                className="property-input" 
-                value={selectedElement.className || ''}
-                onChange={(e) => update('className', e.target.value)}
-              />
+              <label className="property-label">Display</label>
+              <select className="property-input" value={selectedElement.styles?.display || 'block'}
+                onChange={(e) => update('styles', { ...selectedElement.styles, display: e.target.value })}>
+                <option value="block">Block (stacked)</option>
+                <option value="flex">Flex (row/column)</option>
+                <option value="grid">Grid (columns)</option>
+                <option value="inline-block">Inline Block</option>
+              </select>
             </div>
-            <div className="property-group">
-              <label className="property-label">Content</label>
-              <textarea 
-                className="property-input property-textarea"
-                value={selectedElement.content || 'Container'}
-                onChange={(e) => update('content', e.target.value)}
-              />
-            </div>
+
+            {selectedElement.styles?.display === 'flex' && (
+              <>
+                <div className="property-group">
+                  <label className="property-label">Direction</label>
+                  <select className="property-input" value={selectedElement.styles?.flexDirection || 'row'}
+                    onChange={(e) => update('styles', { ...selectedElement.styles, flexDirection: e.target.value })}>
+                    <option value="row">Row →</option>
+                    <option value="row-reverse">Row Reverse ←</option>
+                    <option value="column">Column ↓</option>
+                    <option value="column-reverse">Column Reverse ↑</option>
+                  </select>
+                </div>
+                <div className="property-group">
+                  <label className="property-label">Justify Content</label>
+                  <select className="property-input" value={selectedElement.styles?.justifyContent || 'flex-start'}
+                    onChange={(e) => update('styles', { ...selectedElement.styles, justifyContent: e.target.value })}>
+                    <option value="flex-start">Start</option>
+                    <option value="center">Center</option>
+                    <option value="flex-end">End</option>
+                    <option value="space-between">Space Between</option>
+                    <option value="space-around">Space Around</option>
+                    <option value="space-evenly">Space Evenly</option>
+                  </select>
+                </div>
+                <div className="property-group">
+                  <label className="property-label">Align Items</label>
+                  <select className="property-input" value={selectedElement.styles?.alignItems || 'stretch'}
+                    onChange={(e) => update('styles', { ...selectedElement.styles, alignItems: e.target.value })}>
+                    <option value="stretch">Stretch</option>
+                    <option value="flex-start">Start</option>
+                    <option value="center">Center</option>
+                    <option value="flex-end">End</option>
+                    <option value="baseline">Baseline</option>
+                  </select>
+                </div>
+                <div className="property-group">
+                  <label className="property-label">Wrap</label>
+                  <select className="property-input" value={selectedElement.styles?.flexWrap || 'nowrap'}
+                    onChange={(e) => update('styles', { ...selectedElement.styles, flexWrap: e.target.value })}>
+                    <option value="nowrap">No Wrap</option>
+                    <option value="wrap">Wrap</option>
+                  </select>
+                </div>
+                <div className="property-group">
+                  <label className="property-label">Gap</label>
+                  <input type="text" className="property-input" placeholder="e.g. 12px" value={selectedElement.styles?.gap || ''}
+                    onChange={(e) => update('styles', { ...selectedElement.styles, gap: e.target.value })} />
+                </div>
+              </>
+            )}
+
+            {selectedElement.styles?.display === 'grid' && (
+              <>
+                <div className="property-group">
+                  <label className="property-label">Columns</label>
+                  <select className="property-input" value={selectedElement.styles?.gridTemplateColumns || 'repeat(2, 1fr)'}
+                    onChange={(e) => update('styles', { ...selectedElement.styles, gridTemplateColumns: e.target.value })}>
+                    <option value="repeat(1, 1fr)">1 column</option>
+                    <option value="repeat(2, 1fr)">2 columns</option>
+                    <option value="repeat(3, 1fr)">3 columns</option>
+                    <option value="repeat(4, 1fr)">4 columns</option>
+                    <option value="1fr 2fr">1fr + 2fr</option>
+                    <option value="2fr 1fr">2fr + 1fr</option>
+                    <option value="1fr 1fr 1fr">3 equal</option>
+                    <option value="200px 1fr">200px + fill</option>
+                  </select>
+                </div>
+                <div className="property-group">
+                  <label className="property-label">Gap</label>
+                  <input type="text" className="property-input" placeholder="e.g. 16px" value={selectedElement.styles?.gap || ''}
+                    onChange={(e) => update('styles', { ...selectedElement.styles, gap: e.target.value, gridGap: e.target.value })} />
+                </div>
+              </>
+            )}
           </>
         )}
 
@@ -220,41 +288,100 @@ export default function PropertiesPanel({ selectedElement, onUpdateProperty, foc
           <>
             <div className="property-group">
               <label className="property-label">List Type</label>
-              <select 
-                className="property-input"
-                value={selectedElement.listType}
-                onChange={(e) => update('listType', e.target.value)}
-              >
+              <select className="property-input" value={selectedElement.listType || 'unordered'} onChange={(e) => update('listType', e.target.value)}>
                 <option value="unordered">Unordered (•)</option>
                 <option value="ordered">Ordered (1,2,3)</option>
               </select>
             </div>
             <div className="property-group">
-              <label className="property-label">List Items</label>
-              {selectedElement.items.map((item: string, index: number) => (
+              <label className="property-label">Items</label>
+              {(selectedElement.items || []).map((item: string, index: number) => (
                 <div key={index} className="array-item">
-                  <input 
-                    type="text" 
-                    className="property-input" 
-                    value={item}
-                    onChange={(e) => updateArrayItem('items', index, e.target.value)}
-                  />
-                  <button 
-                    className="remove-btn"
-                    onClick={() => removeArrayItem('items', index)}
-                  >
-                    ✕
-                  </button>
+                  <input type="text" className="property-input" value={item} onChange={(e) => updateArrayItem('items', index, e.target.value)} />
+                  <button className="remove-btn" onClick={() => removeArrayItem('items', index)}>✕</button>
                 </div>
               ))}
-              <button 
-                className="add-btn"
-                onClick={() => addArrayItem('items', 'New Item')}
-              >
-                + Add Item
+              <button className="add-btn" onClick={() => addArrayItem('items', 'New Item')}>+ Add Item</button>
+            </div>
+          </>
+        )}
+
+        {selectedElement.type === 'table' && (
+          <>
+            <div className="property-group">
+              <label className="property-label">Column Headers</label>
+              {(selectedElement.headers || []).map((h: string, i: number) => (
+                <div key={i} className="array-item">
+                  <input type="text" className="property-input" value={h} onChange={(e) => updateArrayItem('headers', i, e.target.value)} />
+                  <button className="remove-btn" onClick={() => {
+                    const newHeaders = selectedElement.headers.filter((_: any, idx: number) => idx !== i)
+                    const newRows = (selectedElement.rows || []).map((r: string[]) => r.filter((_: any, idx: number) => idx !== i))
+                    update('headers', newHeaders)
+                    update('rows', newRows)
+                  }}>✕</button>
+                </div>
+              ))}
+              <button className="add-btn" onClick={() => {
+                update('headers', [...(selectedElement.headers || []), 'Column'])
+                update('rows', (selectedElement.rows || []).map((r: string[]) => [...r, '']))
+              }}>+ Add Column</button>
+            </div>
+            <div className="property-group">
+              <label className="property-label">Rows</label>
+              {(selectedElement.rows || []).map((row: string[], ri: number) => (
+                <div key={ri} style={{ display: 'flex', gap: '4px', marginBottom: '6px', alignItems: 'center' }}>
+                  {row.map((cell: string, ci: number) => (
+                    <input key={ci} type="text" className="property-input" value={cell}
+                      style={{ flex: 1, padding: '5px 7px', fontSize: '12px' }}
+                      onChange={(e) => {
+                        const newRows = selectedElement.rows.map((r: string[], rIdx: number) =>
+                          rIdx === ri ? r.map((c: string, cIdx: number) => cIdx === ci ? e.target.value : c) : r
+                        )
+                        update('rows', newRows)
+                      }}
+                    />
+                  ))}
+                  <button className="remove-btn" onClick={() => update('rows', selectedElement.rows.filter((_: any, idx: number) => idx !== ri))}>✕</button>
+                </div>
+              ))}
+              <button className="add-btn" onClick={() => update('rows', [...(selectedElement.rows || []), (selectedElement.headers || []).map(() => '')])}>
+                + Add Row
               </button>
             </div>
           </>
+        )}
+
+        {selectedElement.type === 'form' && (
+          <div className="property-group">
+            <label className="property-label">Form Fields</label>
+            {(selectedElement.fields || []).map((field: any, i: number) => (
+              <div key={i} style={{ padding: '8px', border: '1px solid #e2e8f0', borderRadius: '7px', marginBottom: '8px' }}>
+                <div style={{ display: 'flex', gap: '4px', marginBottom: '5px' }}>
+                  <input type="text" className="property-input" placeholder="Label" value={field.label || ''}
+                    style={{ flex: 1, padding: '5px 7px', fontSize: '12px' }}
+                    onChange={(e) => updateArrayItem('fields', i, { ...field, label: e.target.value })} />
+                  <button className="remove-btn" onClick={() => removeArrayItem('fields', i)}>✕</button>
+                </div>
+                <div style={{ display: 'flex', gap: '4px' }}>
+                  <select className="property-input" value={field.type || 'text'}
+                    style={{ flex: 1, padding: '5px 7px', fontSize: '12px' }}
+                    onChange={(e) => updateArrayItem('fields', i, { ...field, type: e.target.value })}>
+                    <option value="text">Text</option>
+                    <option value="email">Email</option>
+                    <option value="password">Password</option>
+                    <option value="number">Number</option>
+                    <option value="tel">Phone</option>
+                    <option value="date">Date</option>
+                    <option value="textarea">Textarea</option>
+                  </select>
+                  <input type="text" className="property-input" placeholder="Placeholder" value={field.placeholder || ''}
+                    style={{ flex: 1, padding: '5px 7px', fontSize: '12px' }}
+                    onChange={(e) => updateArrayItem('fields', i, { ...field, placeholder: e.target.value })} />
+                </div>
+              </div>
+            ))}
+            <button className="add-btn" onClick={() => addArrayItem('fields', { label: 'Field', type: 'text', placeholder: 'Enter value...' })}>+ Add Field</button>
+          </div>
         )}
 
         {selectedElement.type === 'button' && (
@@ -602,6 +729,115 @@ export default function PropertiesPanel({ selectedElement, onUpdateProperty, foc
                 value={selectedElement.color}
                 onChange={(e) => update('color', e.target.value)}
               />
+            </div>
+          </>
+        )}
+
+        {selectedElement.type === 'navbar' && (
+          <div className="property-group">
+            <label className="property-label">Nav Items (comma separated)</label>
+            <input
+              type="text"
+              className="property-input"
+              value={(selectedElement.items || []).join(', ')}
+              onChange={(e) => update('items', e.target.value.split(',').map((s: string) => s.trim()))}
+            />
+          </div>
+        )}
+
+        {selectedElement.type === 'modal' && (
+          <>
+            <div className="property-group">
+              <label className="property-label">Trigger Button Text</label>
+              <input type="text" className="property-input" value={selectedElement.triggerText || ''} onChange={(e) => update('triggerText', e.target.value)} />
+            </div>
+            <div className="property-group">
+              <label className="property-label">Modal Title</label>
+              <input type="text" className="property-input" value={selectedElement.title || ''} onChange={(e) => update('title', e.target.value)} />
+            </div>
+            <div className="property-group">
+              <label className="property-label">Modal Content</label>
+              <textarea className="property-input property-textarea" value={selectedElement.content || ''} onChange={(e) => update('content', e.target.value)} />
+            </div>
+          </>
+        )}
+
+        {selectedElement.type === 'tooltip' && (
+          <>
+            <div className="property-group">
+              <label className="property-label">Button Label</label>
+              <input type="text" className="property-input" value={selectedElement.label || ''} onChange={(e) => update('label', e.target.value)} />
+            </div>
+            <div className="property-group">
+              <label className="property-label">Tooltip Text</label>
+              <input type="text" className="property-input" value={selectedElement.text || ''} onChange={(e) => update('text', e.target.value)} />
+            </div>
+          </>
+        )}
+
+        {selectedElement.type === 'accordion' && (
+          <div className="property-group">
+            <label className="property-label">Sections</label>
+            {(selectedElement.items || []).map((item: any, index: number) => (
+              <div key={index} style={{ marginBottom: '10px', padding: '8px', border: '1px solid #ddd', borderRadius: '6px' }}>
+                <input type="text" className="property-input" placeholder="Title" value={item.title} style={{ marginBottom: '6px' }}
+                  onChange={(e) => updateArrayItem('items', index, { ...item, title: e.target.value })} />
+                <input type="text" className="property-input" placeholder="Content" value={item.content}
+                  onChange={(e) => updateArrayItem('items', index, { ...item, content: e.target.value })} />
+              </div>
+            ))}
+            <button className="add-btn" onClick={() => addArrayItem('items', { title: 'New Section', content: 'Content here' })}>+ Add Section</button>
+          </div>
+        )}
+
+        {selectedElement.type === 'tabs' && (
+          <div className="property-group">
+            <label className="property-label">Tabs</label>
+            {(selectedElement.tabs || []).map((tab: any, index: number) => (
+              <div key={index} style={{ marginBottom: '10px', padding: '8px', border: '1px solid #ddd', borderRadius: '6px' }}>
+                <input type="text" className="property-input" placeholder="Tab Title" value={tab.title} style={{ marginBottom: '6px' }}
+                  onChange={(e) => updateArrayItem('tabs', index, { ...tab, title: e.target.value })} />
+                <input type="text" className="property-input" placeholder="Tab Content" value={tab.content}
+                  onChange={(e) => updateArrayItem('tabs', index, { ...tab, content: e.target.value })} />
+              </div>
+            ))}
+            <button className="add-btn" onClick={() => addArrayItem('tabs', { title: 'New Tab', content: 'Tab content' })}>+ Add Tab</button>
+          </div>
+        )}
+
+        {selectedElement.type === 'js-onclick' && (
+          <>
+            <div className="property-group">
+              <label className="property-label">Button Label</label>
+              <input type="text" className="property-input" value={selectedElement.label || ''} onChange={(e) => update('label', e.target.value)} />
+            </div>
+            <div className="property-group">
+              <label className="property-label">Alert Message</label>
+              <input type="text" className="property-input" value={selectedElement.message || ''} onChange={(e) => update('message', e.target.value)} />
+            </div>
+          </>
+        )}
+
+        {selectedElement.type === 'js-timer' && (
+          <div className="property-group">
+            <label className="property-label">Duration (seconds)</label>
+            <input type="number" className="property-input" value={selectedElement.duration || 10} onChange={(e) => update('duration', parseInt(e.target.value))} />
+          </div>
+        )}
+
+        {selectedElement.type === 'js-animation' && (
+          <>
+            <div className="property-group">
+              <label className="property-label">Animation Type</label>
+              <select className="property-input" value={selectedElement.animationType || 'fadeIn'} onChange={(e) => update('animationType', e.target.value)}>
+                <option value="fadeIn">Fade In</option>
+                <option value="slideIn">Slide In</option>
+                <option value="bounce">Bounce</option>
+              </select>
+            </div>
+            <div className="property-group">
+              <label className="property-label">Duration</label>
+              <input type="text" className="property-input" value={selectedElement.duration || '1s'} onChange={(e) => update('duration', e.target.value)} />
             </div>
           </>
         )}

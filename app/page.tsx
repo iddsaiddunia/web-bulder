@@ -6,9 +6,15 @@ import Canvas from './components/Canvas'
 import PropertiesPanel from './components/PropertiesPanel'
 import CodePanel from './components/CodePanel'
 import CurriculumViewer from './components/CurriculumViewer'
+import JSPlayground from './components/JSPlayground'
+import TemplateGallery from './components/TemplateGallery'
 
 export default function Home() {
-  const [mode, setMode] = useState<'builder' | 'learn'>('learn')
+  const [mode, setMode] = useState<'builder' | 'learn' | 'js-course'>('learn')
+  const [xp, setXp] = useState(0)
+  const [currentJSLesson, setCurrentJSLesson] = useState<any>(null)
+  const [showTemplateGallery, setShowTemplateGallery] = useState(false)
+  const [jsCourse, setJsCourse] = useState<any>(null)
   const [elements, setElements] = useState<any[]>([])
   const [selectedElement, setSelectedElement] = useState<any>({ id: 'root', type: 'root', styles: { minHeight: '400px', padding: '20px', backgroundColor: '#ffffff' } })
   const [elementCounter, setElementCounter] = useState(0)
@@ -117,6 +123,25 @@ export default function Home() {
     URL.revokeObjectURL(url)
   }
 
+  const handleXPGain = (earned: number) => {
+    setXp(prev => prev + earned)
+  }
+
+  const startJSLesson = (lesson: any) => {
+    setCurrentJSLesson(lesson)
+    setMode('js-course')
+  }
+
+  const loadJSCourse = async () => {
+    setMode('js-course')
+    if (!jsCourse) {
+      const res = await fetch('/curriculum/js-course.json')
+      const data = await res.json()
+      setJsCourse(data)
+      setCurrentJSLesson(data.lessons[0])
+    }
+  }
+
   const startPractice = (lesson: any) => {
     setCssPlaygroundActive(false)
     setElements([])
@@ -173,23 +198,79 @@ export default function Home() {
       <header className="header">
         <h1>🎨 KidsWeb Builder</h1>
         <div className="mode-toggle">
-          <button 
-            className={mode === 'learn' ? 'active' : ''}
-            onClick={() => setMode('learn')}
-          >
-            📚 Learn
-          </button>
-          <button 
-            className={mode === 'builder' ? 'active' : ''}
-            onClick={() => setMode('builder')}
-          >
-            🛠️ Build
-          </button>
+          <button className={mode === 'learn' ? 'active' : ''} onClick={() => setMode('learn')}>📚 Learn</button>
+          <button className={mode === 'builder' ? 'active' : ''} onClick={() => setMode('builder')}>🛠️ Build</button>
+          <button className={mode === 'js-course' ? 'active' : ''} onClick={loadJSCourse}>⚡ JS Course</button>
+        </div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+          {mode === 'builder' && elements.length > 0 && (
+            <button onClick={saveWebsite} style={{ padding: '7px 14px', background: 'linear-gradient(135deg,#10b981,#059669)', color: 'white', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: 700, fontSize: '13px' }}>💾 Export</button>
+          )}
+          <div style={{ display: 'flex', alignItems: 'center', gap: '6px', background: xp > 0 ? 'linear-gradient(135deg,#7c3aed,#4f46e5)' : 'rgba(255,255,255,0.08)', padding: '6px 14px', borderRadius: '20px', fontSize: '13px', fontWeight: 700, color: xp > 0 ? 'white' : 'rgba(255,255,255,0.4)' }}>
+            ⭐ {xp} XP
+          </div>
         </div>
       </header>
 
+      {showTemplateGallery && (
+        <TemplateGallery
+          onSelectLesson={(lesson) => {
+            setCurrentJSLesson(lesson);
+            setMode('js-course');
+            setShowTemplateGallery(false);
+          }}
+          onClose={() => setShowTemplateGallery(false)}
+        />
+      )}
+
       {mode === 'learn' ? (
         <CurriculumViewer onStartPractice={startPractice} />
+      ) : mode === 'js-course' ? (
+        <div style={{ display: 'flex', height: 'calc(100vh - 80px)' }}>
+          {/* Lesson List Sidebar */}
+          <div style={{ width: '220px', borderRight: '1px solid #e5e7eb', overflowY: 'auto', padding: '12px', background: '#f9fafb' }}>
+            <div style={{ fontWeight: 'bold', marginBottom: '12px', color: '#374151' }}>📚 Lessons</div>
+            {jsCourse?.lessons.map((lesson: any) => (
+              <div
+                key={lesson.id}
+                onClick={() => setCurrentJSLesson(lesson)}
+                style={{
+                  padding: '10px',
+                  marginBottom: '6px',
+                  borderRadius: '8px',
+                  cursor: 'pointer',
+                  background: currentJSLesson?.id === lesson.id ? '#ede9fe' : 'white',
+                  border: currentJSLesson?.id === lesson.id ? '2px solid #7c3aed' : '1px solid #e5e7eb',
+                  fontSize: '13px'
+                }}
+              >
+                <div style={{ fontWeight: 'bold', color: '#374151' }}>{lesson.id}. {lesson.title}</div>
+                <div style={{ color: '#6b7280', fontSize: '11px', marginTop: '2px' }}>+{lesson.xpReward} XP</div>
+              </div>
+            ))}
+            <button
+              onClick={() => setShowTemplateGallery(true)}
+              style={{ width: '100%', marginTop: '12px', padding: '10px', background: '#7c3aed', color: 'white', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold' }}
+            >
+              🎨 Templates
+            </button>
+          </div>
+
+          {/* JS Playground */}
+          <div style={{ flex: 1 }}>
+            {currentJSLesson ? (
+              <JSPlayground
+                lesson={currentJSLesson}
+                onComplete={handleXPGain}
+                currentXP={xp}
+              />
+            ) : (
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: '100%', color: '#6b7280' }}>
+                Select a lesson to start!
+              </div>
+            )}
+          </div>
+        </div>
       ) : (
         <>
           {currentLesson && (
